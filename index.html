@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" class="dark" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        var raw = localStorage.getItem('easychess-preferences');
+        var mode = raw ? JSON.parse(raw).state && JSON.parse(raw).state.themeMode : 'dark';
+        if (mode === 'light') {
+          document.documentElement.dataset.theme = 'light';
+          document.documentElement.classList.remove('dark');
+          document.documentElement.classList.add('light');
+          document.documentElement.style.colorScheme = 'light';
+        }
+      } catch (e) {}
+    </script>
+    <title>EASYCHESS — Think. Move. Conquer.</title>
+    <meta
+      name="description"
+      content="Think. Move. Conquer. Global online multiplayer chess platform with real-time rooms, matchmaking, Stockfish AI opponents, tactical puzzles, game analysis, and tournaments."
+    />
+    <meta property="og:title" content="EASYCHESS — Think. Move. Conquer." />
+    <meta
+      property="og:description"
+      content="Challenge players worldwide, master your strategy with Stockfish analysis, and compete in real-time ranked chess."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#090B12" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#090B12] text-[#F4F5FA] antialiased selection:bg-[#7657FF]/30 selection:text-[#F4F5FA]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "EASYCHESS",
+  "description": "Think. Move. Conquer. Global online multiplayer chess platform with real-time Socket.IO rooms, matchmaking, Stockfish AI opponents, puzzles, engine analysis, and tournaments.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

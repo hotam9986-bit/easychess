@@ -1,0 +1,263 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #090B12;
+  --color-surface: #111522;
+  --color-card: #171C2B;
+  --color-card-hover: #1D2336;
+  --color-border-subtle: rgba(244, 245, 250, 0.08);
+  --color-border-strong: rgba(244, 245, 250, 0.16);
+  --color-brand: #7657FF;
+  --color-brand-hover: #876BFF;
+  --color-accent: #28C5FF;
+  --color-success: #27D980;
+  --color-warning: #FFB547;
+  --color-danger: #FF526B;
+  --color-ink: #F4F5FA;
+  --color-ink-muted: #9299AD;
+  --font-sans: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #090B12;
+    color: #F4F5FA;
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #090B12;
+    color: #F4F5FA;
+    overflow-x: hidden;
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #7657FF;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom scrollbars for move history and sidebars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(146, 153, 173, 0.25);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(146, 153, 173, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html.ec-reduced-motion *,
+html.ec-reduced-motion *::before,
+html.ec-reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* Smooth GPU-accelerated chess piece motion */
+@keyframes ec-piece-glide {
+  0% {
+    transform: translate3d(var(--ec-from-x), var(--ec-from-y), 0) scale(1.07);
+    filter: drop-shadow(0 8px 14px rgba(9, 11, 18, 0.38));
+  }
+  70% {
+    transform: translate3d(var(--ec-to-x), var(--ec-to-y), 0) scale(1.02);
+    filter: drop-shadow(0 4px 8px rgba(9, 11, 18, 0.22));
+  }
+  100% {
+    transform: translate3d(var(--ec-to-x), var(--ec-to-y), 0) scale(1);
+    filter: drop-shadow(0 0 0 rgba(9, 11, 18, 0));
+  }
+}
+
+@keyframes ec-piece-capture {
+  0% {
+    opacity: 0.85;
+    transform: translate3d(var(--ec-cap-x), var(--ec-cap-y), 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--ec-cap-x), var(--ec-cap-y), 0) scale(0.5);
+  }
+}
+
+@keyframes ec-dot-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.ec-dot-pop {
+  animation: ec-dot-pop 140ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Crisp daylight theme (unlayered to cleanly override Tailwind v4 @layer utilities) */
+html[data-theme="light"] {
+  background-color: #F4F6FB;
+  color: #111625;
+  color-scheme: light;
+}
+
+html[data-theme="light"] body {
+  background-color: #F4F6FB;
+  color: #111625;
+}
+
+/* Surfaces & canvases */
+html[data-theme="light"] .bg-\[\#090B12\] { background-color: #F4F6FB; }
+html[data-theme="light"] .bg-\[\#090B12\]\/90 { background-color: rgba(244, 246, 251, 0.92); backdrop-filter: blur(8px); }
+html[data-theme="light"] .bg-\[\#111522\] { background-color: #EAEEF6; }
+html[data-theme="light"] .bg-\[\#111522\]\/95 { background-color: rgba(255, 255, 255, 0.96); }
+html[data-theme="light"] .bg-\[\#111522\]\/60 { background-color: rgba(234, 238, 246, 0.78); }
+html[data-theme="light"] .bg-\[\#111522\]\/45 { background-color: rgba(234, 238, 246, 0.62); }
+html[data-theme="light"] .bg-\[\#171C2B\] {
+  background-color: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(17, 22, 37, 0.04);
+}
+html[data-theme="light"] .bg-\[\#1D2336\],
+html[data-theme="light"] .bg-\[\#1B2030\] { background-color: #E2E7F2; }
+html[data-theme="light"] .hover\:bg-\[\#1D2336\]:hover { background-color: #E2E7F2; }
+
+/* Gradients (hero fade & overlays) */
+html[data-theme="light"] .from-\[\#090B12\] {
+  --tw-gradient-from: #F4F6FB;
+  --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+}
+html[data-theme="light"] .via-\[\#090B12\]\/80 {
+  --tw-gradient-via: rgba(244, 246, 251, 0.88);
+}
+html[data-theme="light"] .via-\[\#090B12\]\/70 {
+  --tw-gradient-via: rgba(244, 246, 251, 0.8);
+}
+html[data-theme="light"] .to-\[\#090B12\]\/45 {
+  --tw-gradient-to: rgba(244, 246, 251, 0.58);
+}
+html[data-theme="light"] .ec-hero-img {
+  opacity: 0.2 !important;
+  filter: saturate(0.7) brightness(1.08);
+}
+
+/* Text inks */
+html[data-theme="light"] .text-\[\#F4F5FA\],
+html[data-theme="light"] .text-\[\#E2E6F3\] { color: #111625; }
+html[data-theme="light"] .text-\[\#C2C9DC\],
+html[data-theme="light"] .text-\[\#A8B2CC\] { color: #364059; }
+html[data-theme="light"] .text-\[\#9299AD\] { color: #525C76; }
+html[data-theme="light"] .text-\[\#28C5FF\] { color: #0284C7; }
+html[data-theme="light"] .text-\[\#27D980\],
+html[data-theme="light"] .text-\[\#98F2C4\] { color: #0A8F52; }
+html[data-theme="light"] .text-\[\#FFB547\],
+html[data-theme="light"] .text-\[\#FFD58A\] { color: #A65E0A; }
+html[data-theme="light"] .text-\[\#FF526B\],
+html[data-theme="light"] .text-\[\#FF8A9B\] { color: #C9203E; }
+html[data-theme="light"] .text-\[\#FF8A4C\] { color: #C25315; }
+html[data-theme="light"] .hover\:text-\[\#F4F5FA\]:hover { color: #111625; }
+html[data-theme="light"] .hover\:text-\[\#28C5FF\]:hover { color: #0369A1; }
+html[data-theme="light"] .hover\:text-\[\#FF8A9B\]:hover { color: #B01934; }
+html[data-theme="light"] .hover\:text-\[\#FF526B\]:hover { color: #B01934; }
+html[data-theme="light"] .placeholder\:text-\[\#9299AD\]::placeholder { color: #6B7590; }
+
+/* Inverse primary pills/clocks/Google CTA (white-on-dark -> dark-on-light) */
+html[data-theme="light"] .bg-\[\#F4F5FA\] {
+  background-color: #111625;
+  color: #FFFFFF;
+}
+html[data-theme="light"] .bg-\[\#F4F5FA\]:hover.hover\:bg-white {
+  background-color: #1F2740;
+}
+html[data-theme="light"] .bg-\[\#F4F5FA\].text-\[\#090B12\],
+html[data-theme="light"] .bg-\[\#F4F5FA\] .text-\[\#090B12\] {
+  color: #FFFFFF;
+}
+html[data-theme="light"] .border-white {
+  border-color: #111625;
+}
+/* Keep dark ink on bright emerald action buttons */
+html[data-theme="light"] .bg-\[\#27D980\].text-\[\#090B12\] {
+  color: #090B12;
+}
+
+/* Preserve chess evaluation bar black/white polarity in both themes */
+html[data-theme="light"] .ec-eval-bar {
+  background-color: #1E2436;
+  border-color: rgba(17, 22, 37, 0.2);
+}
+html[data-theme="light"] .ec-eval-bar .ec-eval-white {
+  background-color: #FFFFFF;
+}
+html[data-theme="light"] .ec-eval-bar .ec-eval-label-dark {
+  color: #111625;
+}
+html[data-theme="light"] .ec-eval-bar .ec-eval-label-light {
+  color: #F4F5FA;
+}
+
+/* Subtle borders & dividers */
+html[data-theme="light"] .border-white\/6 { border-color: rgba(17, 22, 37, 0.07); }
+html[data-theme="light"] .border-white\/8 { border-color: rgba(17, 22, 37, 0.1); }
+html[data-theme="light"] .border-white\/10 { border-color: rgba(17, 22, 37, 0.13); }
+html[data-theme="light"] .border-white\/12 { border-color: rgba(17, 22, 37, 0.16); }
+html[data-theme="light"] .border-white\/15 { border-color: rgba(17, 22, 37, 0.18); }
+html[data-theme="light"] .hover\:border-white\/20:hover { border-color: rgba(17, 22, 37, 0.24); }
+html[data-theme="light"] .hover\:border-white\/25:hover { border-color: rgba(17, 22, 37, 0.3); }
+html[data-theme="light"] .divide-white\/6 > :not(:last-child) { border-color: rgba(17, 22, 37, 0.08); }
+html[data-theme="light"] .divide-white\/8 > :not(:last-child) { border-color: rgba(17, 22, 37, 0.1); }
+
+/* Translucent white hover fills -> subtle slate fills */
+html[data-theme="light"] .bg-white\/10 { background-color: rgba(17, 22, 37, 0.08); }
+html[data-theme="light"] .hover\:bg-white\/3:hover { background-color: rgba(17, 22, 37, 0.035); }
+html[data-theme="light"] .hover\:bg-white\/4:hover { background-color: rgba(17, 22, 37, 0.045); }
+html[data-theme="light"] .hover\:bg-white\/5:hover { background-color: rgba(17, 22, 37, 0.055); }
+html[data-theme="light"] .hover\:bg-white\/6:hover { background-color: rgba(17, 22, 37, 0.065); }
+html[data-theme="light"] .hover\:bg-white\/8:hover { background-color: rgba(17, 22, 37, 0.085); }
+
+/* Soften heavy dark shadows in light mode */
+html[data-theme="light"] .shadow-2xl {
+  box-shadow: 0 18px 40px -12px rgba(17, 22, 37, 0.22);
+}
+
+/* Slightly richer brand text/bg on light for readability */
+html[data-theme="light"] .text-\[\#7657FF\] { color: #5F3DF0; }
+html[data-theme="light"] .hover\:text-\[\#7657FF\]:hover { color: #5F3DF0; }
+
